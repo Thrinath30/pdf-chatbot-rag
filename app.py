@@ -25,7 +25,7 @@ if uploaded_file:
 
     # Store in vector DB
     chroma_client = chromadb.Client()
-    collection = chroma_client.get_or_create_collection("pdf_chat")
+    chroma_client.get_or_create_collection("pdf_chat")
     collection.add(documents=[text], ids=["doc1"])
 
     st.success("✅ PDF loaded! Ask me anything!")
